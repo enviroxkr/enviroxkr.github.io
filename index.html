@@ -128,8 +128,12 @@ h2 em{font-style:normal;color:var(--g)}.dark h2 em{color:var(--g2)}
 .about-txt p{font-size:17px;color:var(--ink2);margin-top:24px}
 .vals{margin-top:36px;display:grid;gap:0;border-top:1px solid var(--line)}
 .vals div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
-.vals b{font-family:Montserrat;font-size:13px;letter-spacing:.1em;font-weight:800;color:var(--g)}
+.vals b{font-family:Montserrat;font-size:13px;letter-spacing:.1em;font-weight:800;color:var(--g);padding-top:4px}
 .vals span{color:var(--ink2);font-size:15.5px}
+.vals strong{display:block;font-size:18.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.4;margin-bottom:5px}
+.cv{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.cv li{font-size:14.5px;color:var(--ink2);border-left:2px solid var(--g);padding-left:13px;line-height:1.5}
+.cv strong{font-size:16.5px;margin-bottom:2px}
 .sign{margin-top:30px;display:flex;align-items:center;gap:14px;color:var(--mute);font-size:14.5px}
 .sign b{color:var(--ink);font-size:17px}
 
@@ -507,9 +511,9 @@ footer{background:#070a09;color:rgba(255,255,255,.6);padding:60px 0 30px}
    <p>엔바이록스는 환경설비 및 플랜트 제작·설치 전문기업입니다. RTO, 집진기, 백필터, 스크러버, 가압부상조·경사판 침전조·멤브레인 탱크 등 수처리 설비와 이를 받치는 철골 구조물까지 설계·제작·설치합니다.</p>
    <p>설계, 제작, 설치가 여러 회사로 나뉘면 현장에서 맞지 않는 부분의 책임이 흐려집니다. 엔바이록스는 처음부터 끝까지 한 회사가 맡아 문제를 미리 찾고, 생기면 바로 해결합니다.</p>
    <div class="vals">
-    <div><b>MISSION</b><span>산업현장의 오염 문제를 기술 기반 환경설비로 해결하고, 지속가능한 산업환경을 구축합니다.</span></div>
-    <div><b>VISION</b><span>RTO · 집진 · 이송 · 수처리 플랜트 분야의 Top-tier 기업으로 성장합니다.</span></div>
-    <div><b>CORE VALUE</b><span>기술 중심 · 현장 중심 · 신뢰 중심 · 환경 중심</span></div>
+    <div><b>MISSION</b><span><strong>보이지 않는 오염까지, 설비로 책임집니다</strong>공장의 공기와 물을 깨끗하게 되돌리는 설비를 도면에서 현장까지 직접 만듭니다.</span></div>
+    <div><b>VISION</b><span><strong>환경 플랜트를 떠올리면 가장 먼저 생각나는 이름</strong>RTO · 집진 · 수처리 · 이송 플랜트에서 가장 먼저 찾는 파트너가 됩니다.</span></div>
+    <div><b>CORE VALUE</b><ul class="cv"><li><strong>기술</strong>볼트 하나까지 근거 있게</li><li><strong>현장</strong>답은 언제나 현장에 있다</li><li><strong>신뢰</strong>약속한 날, 약속한 품질로</li><li><strong>환경</strong>깨끗한 공기와 물을 남긴다</li></ul></div>
    </div>
    <div class="sign">대표이사 <b>박홍준</b></div>
   </div>
