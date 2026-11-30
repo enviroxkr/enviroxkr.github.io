@@ -233,6 +233,7 @@ h2 em{font-style:normal;color:var(--g)}.dark h2 em{color:var(--g2)}
 .ptabs a:hover{text-decoration:underline}
 .pframe{position:relative;aspect-ratio:16/8.6;border:1px solid rgba(143,208,255,.2);border-radius:8px;overflow:hidden;background:#eef1f4;box-shadow:0 40px 80px rgba(0,0,0,.35)}
 .pframe img,.pframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.pframe iframe{pointer-events:none}
 .pframe img{filter:brightness(.82)}
 .pframe .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 30px;border:0;border-radius:40px;background:#0b0f0d;color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.4);transition:.25s}
 .pframe .play .ico{width:22px;height:22px;fill:#8fd0ff;stroke:none}
@@ -593,12 +594,12 @@ footer{background:#070a09;color:rgba(255,255,255,.6);padding:60px 0 30px}
   <div class="head rv"><div><div class="en">3D ENGINEERING</div><h2>만들기 전에<br><em>3D로 먼저 세웁니다</em></h2></div><p class="lead">원도면을 3D 모델로 옮겨 부재 하나, 볼트 하나까지 확인합니다. 아래 모델을 직접 돌려 보시고 부재를 눌러 보세요. 규격과 중량이 바로 계산됩니다.</p></div>
   <div class="proj rv">
    <div class="ptabs" role="tablist">
-    <button type="button" class="on" data-src="3d/rto-steel.html" data-poster="img/3d-steel.jpg" data-desc="RTO · 농축기 · 스택을 받치는 지지 철골 전체를 부재 · 볼트 단위로 모델링했습니다. 덕트 · 장비 배치와의 간섭을 확인하고 HTB 볼트를 규격별로 산출했습니다.">RTO 지지 철골 · HTB 볼트</button>
-    <button type="button" data-src="3d/rto250.html" data-poster="img/3d-rto250.jpg" data-desc="250 ACMM RTO 시스템(축열실 · 연소실 · 로터리 챔버 · 스택 · 팬 · 필터박스 · 플랫폼 · 계단)을 솔리드로 모델링해 품목별 중량과 볼트를 산출하고, 원도면과 겹쳐 간섭을 검토했습니다.">RTO 250 ACMM 시스템</button>
+    <button type="button" class="on" data-src="3d/rto-steel.html" data-poster="img/3d-steel.jpg" data-desc="RTO · 농축기 · 스택을 받치는 지지 철골과 덕트 배치를 제작 전에 3D로 검토한 실제 수행 프로젝트입니다.">RTO 지지 철골 구조물</button>
+    <button type="button" data-src="3d/rto250.html" data-poster="img/3d-rto250.jpg" data-desc="RTO 본체부터 스택 · 팬 · 필터박스 · 플랫폼 · 계단까지 시스템 전체를 제작 전에 3D로 검토한 실제 수행 프로젝트입니다.">RTO 250 ACMM 시스템</button>
     <a id="pFull" href="3d/rto-steel.html" target="_blank" rel="noopener">전체 화면으로 보기 ↗</a>
    </div>
-   <div class="pframe" id="pframe"><img id="pPoster" src="img/3d-steel.jpg" alt="실제 프로젝트 3D 모델 미리보기" width="1400" height="800" loading="lazy"><button type="button" class="play" id="pPlay"><svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg>3D 모델 직접 돌려보기</button><span class="ptag">실제 수행 프로젝트</span></div>
-   <p class="pdesc" id="pDesc">RTO · 농축기 · 스택을 받치는 지지 철골 전체를 부재 · 볼트 단위로 모델링했습니다. 덕트 · 장비 배치와의 간섭을 확인하고 HTB 볼트를 규격별로 산출했습니다.</p>
+   <div class="pframe" id="pframe"><img id="pPoster" src="img/3d-steel.jpg" alt="실제 프로젝트 3D 모델 미리보기" width="1400" height="800" loading="lazy"><button type="button" class="play" id="pPlay"><svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg>3D 모델 보기</button><span class="ptag">실제 수행 프로젝트</span></div>
+   <p class="pdesc" id="pDesc">RTO · 농축기 · 스택을 받치는 지지 철골과 덕트 배치를 제작 전에 3D로 검토한 실제 수행 프로젝트입니다.</p>
   </div>
   <h3 class="sub3 rv">직접 돌려 보는 자재 산출 예시 <small>부재를 누르면 규격 · 중량이 계산됩니다</small></h3>
   <div class="eng-g">
@@ -889,6 +890,7 @@ const setP=i=>{p3=i;pt.forEach((b,j)=>b.classList.toggle('on',j===i));const b=pt
 pt.forEach((b,i)=>b.onclick=()=>{setP(i);openP();});
 const openP=()=>{if(pf.querySelector('iframe'))return;const f=document.createElement('iframe');f.src=pt[p3].dataset.src;f.title=pt[p3].textContent+' 3D 모델';f.allow='fullscreen';f.loading='eager';pf.append(f);pf.classList.add('live');pp.style.display='none';pplay.style.display='none';};
 pplay.onclick=openP;
+const pio=new IntersectionObserver(es=>{if(es[0].isIntersecting){openP();pio.disconnect();}},{rootMargin:'200px'});pio.observe(pf);
 
 /* STAFF LOGIN (기존 ERP 연동 유지) */
 const stf=$('#staff'),er=$('#erp-err');
